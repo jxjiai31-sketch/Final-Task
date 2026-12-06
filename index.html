@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التخزين السحابي: Google Drive - تقرير نهائي</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #1e293b;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.25s, color 0.25s;
+        }
+
+        body.alt-bg {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        header, section, footer {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: background-color 0.25s, border-color 0.25s;
+        }
+
+        body.alt-bg header,
+        body.alt-bg section,
+        body.alt-bg footer {
+            background-color: #1e293b;
+            border-color: #334155;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+
+        h2 {
+            color: #0f766e;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 6px;
+        }
+
+        body.alt-bg h2 {
+            color: #2dd4bf;
+            border-bottom-color: #334155;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-top: 16px;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            margin-left: 8px;
+            border: none;
+            border-radius: 6px;
+            background-color: #0f766e;
+            color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #115e59;
+        }
+
+        body.alt-bg button {
+            background-color: #14b8a6;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        body.alt-bg button:hover {
+            background-color: #2dd4bf;
+        }
+
+        #welcomeMsg {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background-color: #ccfbf1;
+            color: #0f172a;
+            border-radius: 6px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            min-width: 520px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: right;
+        }
+
+        body.alt-bg th,
+        body.alt-bg td {
+            border-color: #334155;
+        }
+
+        th {
+            background-color: #0f766e;
+            color: #ffffff;
+        }
+
+        body.alt-bg th {
+            background-color: #115e59;
+        }
+
+        a {
+            color: #0f766e;
+        }
+
+        body.alt-bg a {
+            color: #2dd4bf;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>التخزين السحابي: كيف يحفظ Google Drive الملفات ويسمح بمشاركتها</h1>
+            <p><strong>اسم الطالب:</strong> عمر ماجد السيد ضحا</p>
+            <p><strong>الرقم الجامعي:</strong> 2501316</p>
+            <p><strong>السكشن:</strong> 102</p>
+            <p><strong>المادة:</strong> تطبيقات الإنترنت والمنصات الإلكترونية</p>
+            <p><strong>تحت إشراف:</strong> مها زغلول</p>
+
+            <button id="welcomeBtn" type="button">رسالة ترحيب</button>
+            <button id="bgBtn" type="button">الوضع الليلي</button>
+            <p id="welcomeMsg"></p>
+        </header>
+        <main>
+            <section>
+                <h2>المقدمة</h2>
+                <p>
+                    التخزين السحابي من أكثر التقنيات التي غيّرت طريقة تعاملنا مع الملفات، فبدل الاعتماد الكامل على
+                    الفلاش ميموري والأقراص الصلبة، أصبحنا نحفظ ملفاتنا على خوادم كبيرة متصلة بالإنترنت.
+                    ومن أشهر هذه الخدمات <strong>Google Drive</strong>، لأنه بسيط في الاستخدام ويسمح بحفظ الملفات
+                    ومشاركتها والتعاون عليها من أي جهاز وفي أي وقت.
+                </p>
+                <svg viewBox="0 0 87.3 78" width="180" style="display:block;margin:15px auto;" role="img" aria-label="شعار Google Drive">
+                    <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+                    <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+                    <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+                    <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+                    <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+                    <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+                </svg>
+            </section>
+
+            <section>
+                <h2>عرض الموضوع وأهم الأفكار</h2>
+                <p>
+                    يعتمد <strong>Google Drive</strong> على بنية تحتية كبيرة وتقنيات متقدمة تضمن أمان البيانات
+                    وسرعة الوصول إليها، وأهم النقاط التي يوضحها التقرير هي:
+                </p>
+
+                <h3>أولاً: كيف يخزن Google Drive الملفات؟</h3>
+                <p>
+                    عند رفع ملف إلى <strong>Google Drive</strong>، لا يتم حفظه على جهازك الشخصي، بل يُرسل إلى
+                    <strong>مراكز بيانات (Data Centers)</strong> موزعة في أماكن مختلفة. وتُقسم الملفات إلى أجزاء صغيرة
+                    عبر تقنية <strong>Chunking</strong> لتسهيل تخزينها وحمايتها، مع الاحتفاظ بأكثر من نسخة احتياطية
+                    باستخدام <strong>Redundancy</strong>. كما تُشفّر البيانات بمعايير أمان مثل <strong>AES-256</strong>،
+                    ويتم نقلها عبر <strong>HTTPS/TLS</strong>.
+                </p>
+
+                <h3>ثانياً: كيف تسمح الخدمة بمشاركة الملفات؟</h3>
+                <p>
+                    يمكن إنشاء رابط خاص بالملف وتحديد صلاحية كل شخص، سواء كانت
+                    <strong>عرض فقط (Viewer)</strong> أو <strong>تعليق (Commenter)</strong> أو
+                    <strong>تعديل (Editor)</strong>. وهذا يسهّل <strong>التعاون اللحظي (Real-time Collaboration)</strong>
+                    ويجعل التعديلات تظهر فوراً لكل أفراد الفريق.
+                </p>
+
+                <h3>جدول يوضح صلاحيات المشاركة في Google Drive</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نوع الصلاحية</th>
+                                <th>ما يستطيع المستخدم فعله</th>
+                                <th>الاستخدام المناسب</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>عارض (Viewer)</strong></td>
+                                <td>يقرأ الملف أو يشاهده فقط، من غير تعديل أو تعليق.</td>
+                                <td>مناسب للتقارير النهائية والمستندات الرسمية.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>معلق (Commenter)</strong></td>
+                                <td>يقرأ الملف ويضيف تعليقات وملاحظات، لكنه لا يغيّر المحتوى نفسه.</td>
+                                <td>مناسب لمراجعة المسودات والأبحاث وإبداء الملاحظات.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>محرر (Editor)</strong></td>
+                                <td>يعدّل الملف ويضيف أو يحذف محتوى، ويمكنه مشاركته مع آخرين.</td>
+                                <td>مناسب للعمل الجماعي بين الطلاب أو فريق المشروع.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>المصادر والمراجع</h2>
+                <p>اعتمدت في إعداد هذا التقرير على المصادر التالية:</p>
+                <ul>
+                    <li>
+                        <a href="https://support.google.com/drive" target="_blank" rel="noopener noreferrer">
+                            دعم Google Drive الرسمي – Google Workspace &amp; Drive Documentation
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://cloud.google.com/docs" target="_blank" rel="noopener noreferrer">
+                            وثائق Google Cloud – شرح الحوسبة السحابية والأمان والتشفير
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://ar.wikipedia.org/wiki/%D8%AC%D9%88%D8%AC%D9%84_%D8%AF%D8%B1%D8%A7%D9%8A%D9%81" target="_blank" rel="noopener noreferrer">
+                            ويكيبيديا العربية – مقال عن Google Drive والتخزين السحابي
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 – عمر ماجد السيد ضحا | مادة تطبيقات الإنترنت والمنصات الإلكترونية</p>
+        </footer>
+    </div>
+
+    <script>
+        const welcomeBtn = document.getElementById("welcomeBtn");
+        const welcomeMsg = document.getElementById("welcomeMsg");
+        const bgBtn = document.getElementById("bgBtn");
+
+        welcomeBtn.addEventListener("click", () => {
+            if (welcomeMsg.style.display === "block") {
+                welcomeMsg.style.display = "none";
+            } else {
+                welcomeMsg.textContent = "أهلاً بك في تقرير التخزين السحابي";
+                welcomeMsg.style.display = "block";
+            }
+        });
+
+        bgBtn.addEventListener("click", () => {
+            const isAlt = document.body.classList.toggle("alt-bg");
+            bgBtn.textContent = isAlt ? "الوضع النهاري" : "الوضع الليلي";
+        });
+    </script>
+</body>
+</html>
